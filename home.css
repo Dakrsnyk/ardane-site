@@ -112,8 +112,8 @@ html:not(.en3d) .app-pas .texte{opacity:1;transform:none}
   .hero .lead{display:none}
   .hero .looks{margin-top:auto;text-align:center;justify-self:auto}
   .looks legend{margin:0 auto 8px;font-size:18px}
-  .looks div{display:flex;gap:clamp(4px,2.2vw,10px);justify-content:center}
-  .looks label{width:min(44px,calc((100vw - 62px)/6))}
+  .looks div{display:flex;gap:clamp(4px,1.6vw,10px);justify-content:center}
+  .looks label{width:min(44px,calc((100vw - 76px)/8))}
   .hero .get{margin-top:16px;justify-content:center;flex-direction:column;gap:6px}
   .badge img{height:50px}.badge-text{min-height:50px;font-size:17px;padding:0 20px;white-space:nowrap}
   .get small{font-size:14px}

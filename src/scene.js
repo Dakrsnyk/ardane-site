@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches; let force = false; try { force = localStorage.getItem("anime") === "1"; } catch (e) {}
 const calme = reduit && !force;
 const root = document.documentElement; if (calme) root.classList.add("calme");
-const V = "?v=2";
+const V = "?v=3";
 
 /* ---------- langue ---------- */
 const TR = $$("[data-fr]").map((e) => [e, e.innerHTML, e.dataset.fr]);
@@ -25,11 +25,13 @@ function lang(l) {
 // f : fond de page, t : texte, s : texte secondaire, c : métal de l'iPhone
 const LOOKS = {
   burgundy: { f: "#4A0C18", t: "#FCEBDD", s: "#E6BFAE", c: "#7d2432", en: "Burgundy", fr: "Bordeaux" },
-  midnight: { f: "#101F4D", t: "#EEF2FF", s: "#B9C5EE", c: "#3a4a80", en: "Starry night", fr: "Nuit étoilée" },
-  sage: { f: "#B4C6AE", t: "#14251A", s: "#33493A", c: "#8fa58c", en: "Sage", fr: "Sauge" },
-  carbon: { f: "#17171A", t: "#F6F6F7", s: "#B4B4BB", c: "#3b3b40", en: "Black and red", fr: "Noir et rouge" },
-  champagne: { f: "#D6BF9E", t: "#2B1D0D", s: "#554128", c: "#c7a77c", en: "Champagne", fr: "Champagne" },
-  pearl: { f: "#D6CDE8", t: "#211C38", s: "#4A4368", c: "#c9c3dc", en: "Pearl", fr: "Nacre" },
+  violet: { f: "#2B1F42", t: "#F3ECFF", s: "#C9B8E6", c: "#4a3d63", en: "Violet and black", fr: "Violet et noir" },
+  aurora: { f: "#0B4A3C", t: "#E8FBF3", s: "#A9DCC8", c: "#23584a", en: "Green aurora", fr: "Aurore verte" },
+  lavender: { f: "#BCA6E2", t: "#20123A", s: "#46345F", c: "#a792cf", en: "Lavender", fr: "Lavande" },
+  clouds: { f: "#303034", t: "#F6F6F7", s: "#BDBDC4", c: "#55555b", en: "Starry clouds", fr: "Nuages étoilés" },
+  gold: { f: "#1A1611", t: "#F4DB9C", s: "#CBB588", c: "#8f7236", en: "Black and gold", fr: "Noir et or" },
+  lace: { f: "#EBC2CA", t: "#3A121E", s: "#6A3442", c: "#d59aa6", en: "Pink lace", fr: "Dentelle rose" },
+  night: { f: "#14264F", t: "#EDF3FF", s: "#B4C6EC", c: "#30477c", en: "Night waves", fr: "Vagues de nuit" },
 };
 const APPS = {
   nutrition: { f: "#5A2F0C", t: "#FFEEDC", s: "#EBC6A2", c: "#8a5a2c" }, fitness: { f: "#6A1526", t: "#FFE9EA", s: "#F0BABF", c: "#8f2c3d" },
