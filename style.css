@@ -1,12 +1,12 @@
-/* Ardane site: charte du thème Saphir de l'app (Shared/Theme/AppStyle.swift, palette(): écran clair HSL h209 s.42 l.945,
-   sombre s.45 l.055, carte sombre s.35 l.115, accent #245B8F clair / #68B5F5 sombre). Polices système uniquement, rien de tiers. */
+/* Ardane : charte « Ardoise » (logo du 2026-12-02), gris clair et ardoise. Police Inter hébergée ici, rien de tiers. */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light dark;
-  --bg:#EBF1F7; --surface:#FFFFFF; --ink:#0D1A26; --muted:#495C6E; --line:#D1DCE6; --accent:#245B8F; --on-accent:#FFFFFF; --tint:#DAE6F1;
-  --display:ui-rounded,"SF Pro Rounded",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F3F3F1; --surface:#FFFFFF; --ink:#1C1E22; --muted:#575B63; --line:#D9D9D5; --accent:#33373E; --on-accent:#FFFFFF; --tint:#E7E7E4;
+  --display:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#080E14; --surface:#131E28; --ink:#EBF0F4; --muted:#A9B8C6; --line:#243342; --accent:#68B5F5; --on-accent:#080E14; --tint:#182939; }
+  :root{ --bg:#121315; --surface:#1C1E22; --ink:#F1F1EF; --muted:#B0B3B9; --line:#34373D; --accent:#E1E0DC; --on-accent:#1C1E22; --tint:#24262B; }
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -14,7 +14,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0;padding:32px 16px 56px}
 main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-/* Logo de l'app (turquoise vers bleu roi, 2026-11-05) : le symbole vit dans mark.svg (un seul endroit à remplacer). */
+/* Logo de l'app : le symbole vit dans mark.svg (un seul endroit à remplacer). */
 .mark{width:48px;height:48px;flex:none;border-radius:11px;background:url(mark.svg) center/cover no-repeat}
 .titles{flex:1;min-width:0}
 h1{font-family:var(--display);font-size:30px;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -72,3 +72,5 @@ footer nav.links a{min-height:44px}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
 @media print{ body{background:#fff;color:#000} .lang{display:none} }
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+article{scroll-margin-top:240px}

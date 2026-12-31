@@ -1,0 +1,102 @@
+/* Page d'accueil d'Ardane. Chaque écran d'accueil choisi donne sa couleur au haut de la page. */
+.home{padding:0}
+.home main{max-width:none;margin:0;gap:0;display:block}
+.home h2{font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:750;max-width:16ch}
+.home .wrap{max-width:1120px;margin:0 auto;padding-inline:24px}
+.home section{display:block}
+.home article{display:block}
+
+.top{background:var(--l);color:var(--t);transition:background .5s,color .5s;overflow:clip}
+[data-look=burgundy]{--l:#3B0A13;--t:#F8E9DC;--s:#DDB9A8}
+[data-look=midnight]{--l:#0E1A3A;--t:#EEF1FF;--s:#B4BFE4}
+[data-look=sage]{--l:#BCC9B8;--t:#16241A;--s:#36493B}
+[data-look=carbon]{--l:#151517;--t:#F4F4F5;--s:#B0B0B6}
+[data-look=champagne]{--l:#CDBBA2;--t:#2A1E10;--s:#54432E}
+[data-look=pearl]{--l:#D9D4E3;--t:#221F33;--s:#4B4662}
+.home header{max-width:1120px;margin:0 auto;padding:18px 24px;gap:12px}
+.home header .name{flex:1;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.top .lang{background:none;border-color:color-mix(in srgb,var(--t) 35%,transparent)}
+.top .lang button{color:var(--t)}
+.top .lang button[aria-pressed=true]{background:var(--t);color:var(--l)}
+.top a:focus-visible,.top button:focus-visible,.top input:focus-visible+img{outline-color:var(--t)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 56px;align-items:start;padding-block:56px 0}
+.hero h1{font-size:clamp(44px,7.2vw,88px);line-height:.96;letter-spacing:-.05em;font-weight:780;margin:0;text-wrap:balance}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--s);margin-top:24px;max-width:34ch;transition:color .5s}
+.get{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:32px}
+.badge{display:inline-block;border-radius:9px}
+.badge img{display:block;height:56px;width:auto}
+.badge-text{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:14px;background:#000;color:#fff;font-weight:650;font-size:18px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.get small{font-size:15px;color:var(--s,var(--muted))}
+
+.looks{border:0;min-width:0;margin:44px 0 0;padding:0}
+.looks legend{padding:0;font-weight:650;margin-bottom:12px}
+.looks div{display:flex;gap:10px;flex-wrap:wrap}
+.looks label{cursor:pointer;position:relative;display:block}
+.looks input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.looks img{display:block;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 30%,transparent)}
+.looks input:checked+img{box-shadow:0 0 0 3px var(--l),0 0 0 5px var(--t)}
+.looks input:focus-visible+img{outline:3px solid;outline-offset:6px}
+
+.phone{position:relative;border-radius:14.6%/6.9%;padding:3.2%;background:linear-gradient(115deg,#77797f,#25262a 18%,#0c0c0e 50%,#25262a 82%,#6d6f75);box-shadow:0 40px 70px -20px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.22)}
+.phone .glass{position:relative;display:block;aspect-ratio:1206/2622;border-radius:13%/6%;overflow:hidden;background:#000}
+.phone img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .phone{width:min(100%,370px);justify-self:center;margin-bottom:-150px}
+.hero .phone img{opacity:0;transition:opacity .5s}
+.hero .phone img.on{opacity:1}
+
+.styles{background:#fff;color:#1C1E22;padding-block:112px 96px}
+.styles p,.apps .intro,.free .intro{margin-top:18px;font-size:19px;color:var(--muted);max-width:46ch}
+.styles p{color:#575B63}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin-top:52px}
+.tiles img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(20,22,26,.2))}
+
+.apps{padding-block:104px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:56px 0 0;padding:0;list-style:none}
+.shots .phone{box-shadow:0 24px 40px -18px rgba(0,0,0,.4)}
+.shots h3{font-size:20px;letter-spacing:-.02em;margin:24px 0 4px;font-weight:700}
+.shots p{color:var(--muted);font-size:16px;line-height:1.5}
+.more{margin:56px 0 0;padding:28px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 32px}
+.more b{display:block;font-weight:650}
+.more span{color:var(--muted);font-size:16px}
+
+.private{background:#1C1E22;color:#F1F1EF;padding-block:96px}
+.private ul{list-style:none;margin:0;padding:0;font-size:clamp(34px,6vw,72px);line-height:1.06;letter-spacing:-.045em;font-weight:750}
+.private p{margin-top:28px;color:#B3B6BC;font-size:18px;max-width:58ch}
+.private a{color:#F1F1EF}
+
+.free{padding-block:104px}
+.plans{width:100%;margin-top:44px;font-size:17px}
+.plans th,.plans td{padding:15px 12px;border-top:1px solid var(--line);color:var(--ink);background:none;position:static}
+.plans thead th{border-top:0;font-size:19px;color:var(--ink);font-weight:700}
+.plans tbody th{font-weight:500;padding-left:0}
+.plans td{font-variant-numeric:tabular-nums;width:28%}
+.plans td:last-child{color:var(--ink);font-weight:650}
+.note{margin-top:20px;color:var(--muted);font-size:15px;max-width:74ch}
+
+.end{background:var(--l);color:var(--t);transition:background .5s,color .5s;padding-block:88px;text-align:center}
+.end h2{margin-inline:auto}
+.end .get{justify-content:center}
+.home footer{border:0;padding-block:28px 40px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:28px;gap:44px}
+  .hero .phone{width:min(76%,310px);margin-bottom:-90px}
+  .looks{margin-top:32px}
+  .tiles{grid-template-columns:repeat(4,1fr);gap:12px}
+  .tiles img:nth-child(n+13){display:none}
+  .shots{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:0 24px 28px;gap:20px;max-width:none}
+  .shots li{scroll-snap-align:center;max-width:290px}
+  .styles,.apps,.free,.private{padding-block:76px}
+}
+@media (max-width:600px){
+  .home header{padding:14px 20px}
+  .home .wrap{padding-inline:20px}
+  .shots{margin-inline:-20px;padding-inline:20px}
+  .looks div{gap:6px;flex-wrap:nowrap;justify-content:space-between;max-width:350px}
+  .looks img{width:44px;height:44px}
+  .plans thead{display:table-header-group}
+  .plans tr{display:table-row;padding:0}
+  .plans th,.plans td{display:table-cell;padding:13px 8px;border-top:1px solid var(--line);font-size:16px}
+  .plans td{width:27%}
+}
