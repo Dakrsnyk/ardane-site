@@ -18,6 +18,9 @@ export const panel = (w, h, r) => {
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
   return g;
 };
+// images nettes : niveau de détail un peu plus fin que celui choisi par la carte graphique ; bords sans liseré (couleurs prémultipliées)
+export const net = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "#ifdef USE_MAP\n diffuseColor *= texture2D( map, vMapUv, -0.65 );\n#endif"); }; return m; };
+const FONDU = { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
 const basis = (l) => { const o = new THREE.Object3D(); o.position.set(...l.at); o.lookAt(0, 0, 0); if (l.roll) o.rotateZ(l.roll * Math.PI / 180); o.updateMatrixWorld(); const u = new THREE.Vector3(), v = new THREE.Vector3(), n = new THREE.Vector3(); o.matrixWorld.extractBasis(u, v, n); return { c: o.position.clone(), u, v, n, q: o.quaternion.clone() }; };
 export const studio = (gl, lights, ambient = "#1b1b1e") => {
   const env = new THREE.Scene(); env.background = new THREE.Color(ambient);
@@ -33,7 +36,7 @@ void main(){
   for(int i=0;i<3;i++){ float dn=dot(R,ln[i]); if(abs(dn)<1e-4) continue; float t=dot(lc[i]-vW,ln[i])/dn; if(t<=0.) continue;
     vec3 p=vW+R*t-lc[i]; vec2 q=vec2(abs(dot(p,lu[i]))/ls[i].x, abs(dot(p,lv[i]))/ls[i].y); float s=ls[i].z;
     col+=lp[i]*((1.-smoothstep(1.-s,1.+s,q.x))*(1.-smoothstep(1.-s,1.+s,q.y))+exp(-1.6*(max(q.x-1.,0.)+max(q.y-1.,0.)))*.045); }
-  float bord=smoothstep(.1,.6,vZ), r=col*F*smoothstep(0.,.2,nv)*bord;
+  float bord=smoothstep(.985,.9995,vZ), r=max(0.,col*F*smoothstep(0.,.2,nv)-.0045)*bord;
   gl_FragColor=vec4(vec3(r), clamp(F*.35*bord+r*.7,0.,.95));
   #include <colorspace_fragment>
 }`;
@@ -54,7 +57,7 @@ export function iphone(lights) {
   add(new THREE.ExtrudeGeometry(tour, { depth: 1.05, bevelEnabled: false, curveSegments: 28 }), tranche, 0, 0, front - 0.05);
   add(panel(PH.w - 2.6, PH.h - 2.6, PH.r - 1.3), noir, 0, 0, front + 0.06);
   // écran : trois couches qui peuvent se soulever
-  const ecran = panel(SC.w, SC.h, SC.r), couches = [0, 1, 2].map((i) => add(ecran, new THREE.MeshBasicMaterial({ toneMapped: false, transparent: i > 0, depthWrite: i === 0 }), 0, 0, front + 0.14 + i * 0.02, 1 + i));
+  const ecran = panel(SC.w, SC.h, SC.r), couches = [0, 1, 2].map((i) => add(ecran, net(new THREE.MeshBasicMaterial({ toneMapped: false, transparent: i > 0, depthWrite: i === 0, ...(i ? FONDU : {}) })), 0, 0, front + 0.14 + i * 0.02, 1 + i));
   const glace = add(verre, vitre, 0, 0, front + 0.62, 4);
   // dos : panneau de verre, plateau et objectifs
   const pan = add(slab(PH.w - 5, PH.h - 5, PH.r - 2.5, 1, 0.45, 5), dos, 0, 0, back - 0.05);

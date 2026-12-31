@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="stylesheet" href="home.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://ardane.app/#site","name":"Ardane","alternateName":["Ardane app","ardane.app"],"url":"https://ardane.app/","inLanguage":["en","fr"],"publisher":{"@id":"https://ardane.app/#org"}},
@@ -61,6 +61,8 @@
       </div></fieldset>
       <div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158" hidden><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158">Télécharger dans l’App Store</a><small data-en="Free. iOS 17 or later." data-fr="Gratuit. iOS 17 ou plus récent.">Gratuit. iOS 17 ou plus récent.</small></div>
     </section>
+    <script>/* la place de l'iPhone est réservée tout de suite : rien ne saute quand la 3D arrive */
+    if (window.WebGL2RenderingContext) { document.documentElement.classList.add("en3d"); (function (h) { var a = h.querySelector(".titre"), b = h.querySelector(".looks"), m = innerWidth / innerHeight < 0.95, y = m ? a.offsetTop + a.offsetHeight + 12 : h.offsetHeight * 0.13, z = m ? b.offsetTop - 20 : h.offsetHeight * 0.87; h.style.setProperty("--rt", (y + z) / 2 + "px"); h.style.setProperty("--rh", Math.max(60, (z - y) * 0.96) + "px"); })(document.querySelector(".hero")); }</script>
     <section class="pas couches">
       <div class="colle"><div class="texte"><h2 data-en="&lt;span class=&#x27;bloc&#x27;&gt;Three layers.&lt;/span&gt; &lt;span class=&#x27;bloc&#x27;&gt;One look.&lt;/span&gt;" data-fr="<span class='bloc'>Trois couches.</span> <span class='bloc'>Un seul style.</span>"><span class='bloc'>Trois couches.</span> <span class='bloc'>Un seul style.</span></h2>
         <ul>
@@ -115,6 +117,6 @@
   <nav class="links"><a href="privacy.html#fr" data-href="privacy.html" data-en="Privacy policy" data-fr="Politique de confidentialité">Politique de confidentialité</a><a href="terms.html#fr" data-href="terms.html" data-en="Terms of use" data-fr="Conditions d’utilisation">Conditions d’utilisation</a><a href="support.html#fr" data-href="support.html" data-en="Support" data-fr="Assistance">Assistance</a><a href="credits.html#fr" data-href="credits.html" data-en="Credits" data-fr="Crédits">Crédits</a></nav>
   <span data-en="© 2026 Ardane · Quebec, Canada" data-fr="© 2026 Ardane · Québec, Canada">© 2026 Ardane · Québec, Canada</span>
 </footer>
-<script src="scene.js?v=4" defer></script>
+<script src="scene.js?v=4" defer onerror="document.documentElement.classList.remove('en3d')"></script>
 </body>
 </html>

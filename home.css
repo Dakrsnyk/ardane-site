@@ -15,23 +15,25 @@
 .home header .lang button[aria-pressed=true]{background:var(--t);color:var(--l)}
 
 .monde{position:relative;color:var(--t);transition:color .8s}
-.plateau{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+/* hauteur entière (barre de Safari repliée) : sinon une bande du fond de page reste en bas */
+.plateau{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate}
 .fond,.vague{position:absolute;inset:0}
 .fond{background:#4A0C18}
-.fond::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 55% at 50% 48%,rgba(255,255,255,.17),transparent 70%),linear-gradient(transparent 60%,rgba(0,0,0,.2))}
+.fond::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 60% at 50% 48%,rgba(255,255,255,.15),rgba(255,255,255,.1) 28%,rgba(255,255,255,.04) 58%,transparent 88%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:grab;transition:opacity .4s}
 .pret #scene{opacity:1}
+.home{transition:background-color .9s}
 .tient #scene{cursor:grabbing}
 .tient{user-select:none;-webkit-user-select:none}
-.recit{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.recit{position:relative;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}
 .recit a,.recit label{pointer-events:auto}
 .recit a:focus-visible{outline-color:var(--t)}
 .texte{width:min(40vw,560px)}
 
 /* ouverture */
 .hero{height:100vh;height:100svh;min-height:540px;padding:0 clamp(20px,4vw,56px)}
-.recit .hero{display:grid;grid-template-columns:1fr min(40vh,340px) 1fr;grid-template-rows:1fr auto;column-gap:clamp(24px,4vw,64px);align-items:center;padding-block:96px 7vh}
-.titre,.hero .looks,.hero .get{opacity:calc(1 - var(--p)*1.7);transform:translateY(calc(var(--p)*-60px))}
+.recit .hero{position:relative;display:grid;grid-template-columns:1fr min(40vh,340px) 1fr;grid-template-rows:1fr auto;column-gap:clamp(24px,4vw,64px);align-items:center;padding-block:96px 7vh}
+.titre,.hero .looks,.hero .get{opacity:calc(1 - var(--p)*1.7);transform:translate3d(0,calc(var(--p)*-60px),0)}
 .titre{grid-area:1/1/2/2}
 .home h1{font-size:clamp(44px,5.9vw,98px);line-height:.94;letter-spacing:-.055em;font-weight:790;margin:0;text-wrap:balance}
 .lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:var(--s);margin-top:24px;max-width:28ch;transition:color .8s}
@@ -52,7 +54,11 @@
 .looks input:checked+img{transform:scale(.88);box-shadow:0 0 0 4px var(--l),0 0 0 7px var(--t)}
 .looks input:focus-visible+img{outline:3px solid var(--t);outline-offset:9px}
 .repli{grid-area:1/2/3/3;width:100%}
-.en3d .repli{display:none}
+/* image d'attente : seulement si la 3D met plus d'une seconde à arriver, à la même place qu'elle */
+.en3d .repli{position:absolute;margin:0;left:50%;top:var(--rt,50%);height:var(--rh,70%);width:auto;aspect-ratio:1206/2580;transform:translate(-50%,-50%);opacity:0;animation:attente .5s 1s forwards;pointer-events:none}
+.en3d .repli .glass{height:100%;width:100%;aspect-ratio:auto}
+.pret .repli{animation:none;transition:opacity .45s}.vu3d .repli{display:none}
+@keyframes attente{to{opacity:1}}
 
 /* trois couches */
 .pas.couches{height:260vh}
@@ -70,7 +76,7 @@
 
 /* mini-apps */
 .app-pas{height:100vh;display:flex;align-items:center;padding-inline:clamp(20px,7vw,120px)}
-.app-pas .texte{opacity:0;transform:translateY(34px);transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.app-pas .texte{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .app-pas.vu .texte{opacity:1;transform:none}
 .app-pas h2{font-size:clamp(44px,6.6vw,104px)}
 .app-pas p{margin-top:20px;font-size:clamp(18px,1.6vw,23px);line-height:1.4;color:var(--s);max-width:26ch}
@@ -137,6 +143,16 @@ html:not(.en3d) .app-pas .texte{opacity:1;transform:none}
   .plans thead{display:table-header-group}
   .plans tr{display:table-row;padding:0}
   .plans th,.plans td{display:table-cell;padding:15px 8px;border-top:1px solid var(--line)}
+}
+/* téléphone tenu à l'horizontale */
+@media (max-height:500px) and (min-aspect-ratio:95/100){
+  .recit .hero{min-height:0;grid-template-columns:1fr 30vh 1fr;padding-block:66px 14px;row-gap:10px}
+  .home h1{font-size:clamp(28px,11vh,44px)}.hero .lead{display:none}
+  .looks div{grid-template-columns:repeat(4,38px);gap:10px}.looks legend{font-size:20px;margin-bottom:12px}
+  .badge img{height:44px}.badge-text{min-height:44px;font-size:16px;padding:0 18px}.get small{font-size:13px}
+  .couches h2{font-size:32px}.couches ul{margin-top:18px;gap:9px}.couche b{font-size:18px}.couche span{font-size:15px;line-height:1.3;display:block}
+  .styles .texte{padding-top:14px}.styles h2{font-size:26px}
+  .app-pas h2{font-size:44px}.app-pas p{margin-top:10px;font-size:17px}
 }
 .calme *{transition:none!important}
 .bloc{display:block}.uni{white-space:nowrap}
