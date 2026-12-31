@@ -11,14 +11,14 @@
 <meta name="apple-itunes-app" content="app-id=6823033158">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 
 <main>
   <header>
     <a class="mark" href="./" aria-label="Ardane"></a>
     <div class="titles">
       <h1 data-fr="Politique de confidentialité d'Ardane" data-en="Ardane Privacy Policy">Politique de confidentialité d'Ardane</h1>
-      <p class="updated" data-fr="Version 3.2 du 22 novembre 2026" data-en="Version 3.2 of November 22, 2026">Version 3.2 du 22 novembre 2026</p>
+      <p class="updated" data-fr="Version 3.3 du 31 décembre 2026" data-en="Version 3.3 of December 31, 2026">Version 3.3 du 31 décembre 2026</p>
     </div>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button id="btn-fr" type="button" aria-pressed="true" lang="fr">Français</button>
@@ -69,15 +69,16 @@
 
     <section>
       <h2>4. Services externes interrogés par l'app</h2>
-      <p>Quand tu utilises certaines fonctions, l'app interroge directement, depuis ton appareil, un service externe. Il reçoit seulement ce qui est nécessaire à la réponse, sans ton nom, ton adresse courriel ni aucun identifiant de compte ou d'appareil. Comme pour toute connexion Internet, il voit aussi l'adresse IP de ta connexion et des informations techniques standard (nom et version de l'app et d'iOS) ; certaines lois, dont le RGPD, considèrent l'adresse IP comme un renseignement personnel. Chaque service la traite selon sa propre politique ; nous ne recevons rien de ces échanges. Certaines requêtes portent aussi le nom de l'app (« Ardane/1.0 ») avec l'adresse de support (Open Food Facts, SEC EDGAR, Stripe) ou une clé d'accès de l'app (CoinGecko, Finnhub) : cela identifie l'app, jamais toi.</p>
+      <p>Quand tu utilises certaines fonctions, l'app interroge directement, depuis ton appareil, un service externe. Il reçoit seulement ce qui est nécessaire à la réponse, sans ton nom, ton adresse courriel ni aucun identifiant de compte ou d'appareil. Comme pour toute connexion Internet, il voit aussi l'adresse IP de ta connexion et des informations techniques standard (nom et version de l'app et d'iOS) ; certaines lois, dont le RGPD, considèrent l'adresse IP comme un renseignement personnel. Chaque service la traite selon sa propre politique ; nous ne recevons rien de ces échanges. Certaines requêtes portent aussi le nom de l'app (« Ardane/1.0 ») avec l'adresse de support (Open Food Facts, SEC EDGAR, Stripe), le nom de l'app seul (Yahoo Finance) ou une clé d'accès de l'app (CoinGecko, Finnhub) : cela identifie l'app, jamais toi.</p>
       <ul class="list">
-        <li><b>Apple</b><span>Retrouve une ville à partir du nom que tu tapes (géocodage, dans Voyage et Auto), et traite les achats et abonnements Premium, l'App Store et les évaluations de l'app. Pour ces traitements, Apple agit comme responsable distinct, selon sa propre politique : apple.com/legal/privacy. Ardane ne voit jamais tes informations de paiement ; ton droit Premium est vérifié sur ton iPhone avec StoreKit.</span></li>
+        <li><b>Apple</b><span>Retrouve une ville à partir du nom que tu tapes (géocodage, dans Voyage), et traite les achats et abonnements Premium, l'App Store et les évaluations de l'app. Pour ces traitements, Apple agit comme responsable distinct, selon sa propre politique : apple.com/legal/privacy. Ardane ne voit jamais tes informations de paiement ; ton droit Premium est vérifié sur ton iPhone avec StoreKit.</span></li>
         <li><b>Open Food Facts (produits emballés)</b><span>Reçoit le code-barres scanné ou le texte que tu cherches. Association établie en France. Les données de ces produits sont saisies par la communauté et disponibles sous la licence ODbL. Politique : world.openfoodfacts.org</span></li>
         <li><b>Sources des valeurs nutritives intégrées à l'app</b><span>Les aliments génériques viennent du Fichier canadien sur les éléments nutritifs (Santé Canada, licence du gouvernement ouvert – Canada) et, pour une partie des valeurs de la table intégrée, de USDA FoodData Central (domaine public, CC0). Ils sont lus sur ton iPhone : aucune requête n'est envoyée. Ardane n'est pas affiliée à Santé Canada. Détails dans « Profil › À propos ».</span></li>
         <li><b>CoinGecko (cours des cryptomonnaies)</b><span>Reçoit le nom de la cryptomonnaie et de la devise demandées. Politique : coingecko.com</span></li>
         <li><b>Frankfurter (taux de change)</b><span>Reçoit les devises et, pour un historique, les dates demandées. Site : frankfurter.dev</span></li>
         <li><b>SEC EDGAR (données publiques d'entreprises américaines)</b><span>Reçoit l'identifiant de l'entreprise consultée. Service du gouvernement des États-Unis : sec.gov</span></li>
-        <li><b>Finnhub (cours des actions)</b><span>Reçoit le symbole de l'action demandée. Politique : finnhub.io</span></li>
+        <li><b>Yahoo Finance (cours des actions et des ETF)</b><span>Reçoit le nom ou le symbole que tu cherches et, pour un prix passé, la période demandée. Jamais les montants ni les quantités de tes placements. Politique : legal.yahoo.com</span></li>
+        <li><b>Finnhub (cours des actions, en complément)</b><span>Reçoit le symbole de l'action demandée, seulement si Yahoo Finance n'a pas de réponse. Politique : finnhub.io</span></li>
         <li><b>Stripe (facultatif, Business)</b><span>Seulement si tu connectes ton propre compte Stripe avec une clé restreinte en lecture seule que tu crées toi-même : l'app lit directement chez Stripe tes ventes, remboursements et frais. La clé reste dans le trousseau de ton iPhone, propre à cet appareil (elle n'est ni synchronisée ni incluse dans l'export) ; elle est supprimée quand tu déconnectes Stripe dans Business et quand tu choisis « Effacer toutes mes données ». Si tu supprimes l'app, iOS peut garder la clé dans le trousseau de l'appareil, où aucune autre app ne peut la lire ; Ardane l'efface à sa prochaine installation. Rien ne passe par nous. Stripe traite ces données selon ton propre contrat avec Stripe. Politique : stripe.com/privacy</span></li>
       </ul>
     </section>
@@ -116,7 +117,7 @@
 
     <section>
       <h2>8. Communication hors du Québec et du Canada</h2>
-      <p>Les services externes de la section 4 et les fournisseurs de la section 5 (Apple, Google, GitHub, Stripe) peuvent traiter des renseignements hors du Québec et du Canada, notamment aux États-Unis et dans l'Union européenne, où les règles de protection peuvent différer. Les requêtes de la section 4 partent directement de ton appareil, quand tu utilises la fonction concernée ou quand un widget de cours que tu as ajouté (cryptomonnaies, taux de change) s'actualise de lui-même. Ce que nous détenons (nos échanges par courriel) est conservé chez Google (section 5).</p>
+      <p>Les services externes de la section 4 et les fournisseurs de la section 5 (Apple, Google, GitHub, Stripe) peuvent traiter des renseignements hors du Québec et du Canada, notamment aux États-Unis et dans l'Union européenne, où les règles de protection peuvent différer. Les requêtes de la section 4 partent directement de ton appareil, quand tu utilises la fonction concernée ou quand un widget de cours que tu as ajouté (actions, cryptomonnaies, taux de change) s'actualise de lui-même. Ce que nous détenons (nos échanges par courriel) est conservé chez Google (section 5).</p>
     </section>
 
     <section>
@@ -226,15 +227,16 @@
 
     <section>
       <h2>4. External services queried by the app</h2>
-      <p>When you use some features, the app queries an external service directly from your device. It receives only what is needed for the answer, without your name, email address or any account or device identifier. As with any Internet connection, it also sees your connection's IP address and standard technical information (name and version of the app and of iOS); some laws, including the GDPR, treat an IP address as personal information. Each service handles it under its own policy; we receive nothing from these exchanges. Some requests also carry the app's name (“Ardane/1.0”) with the support address (Open Food Facts, SEC EDGAR, Stripe) or an access key belonging to the app (CoinGecko, Finnhub): this identifies the app, never you.</p>
+      <p>When you use some features, the app queries an external service directly from your device. It receives only what is needed for the answer, without your name, email address or any account or device identifier. As with any Internet connection, it also sees your connection's IP address and standard technical information (name and version of the app and of iOS); some laws, including the GDPR, treat an IP address as personal information. Each service handles it under its own policy; we receive nothing from these exchanges. Some requests also carry the app's name (“Ardane/1.0”) with the support address (Open Food Facts, SEC EDGAR, Stripe), the name of the app alone (Yahoo Finance) or an access key belonging to the app (CoinGecko, Finnhub): this identifies the app, never you.</p>
       <ul class="list">
-        <li><b>Apple</b><span>Finds a city from the name you type (geocoding, in Travel and Car), and handles Premium purchases and subscriptions, the App Store and app ratings. For this processing, Apple acts as a separate controller under its own policy: apple.com/legal/privacy. Ardane never sees your payment details; your Premium entitlement is checked on your iPhone with StoreKit.</span></li>
+        <li><b>Apple</b><span>Finds a city from the name you type (geocoding, in Travel), and handles Premium purchases and subscriptions, the App Store and app ratings. For this processing, Apple acts as a separate controller under its own policy: apple.com/legal/privacy. Ardane never sees your payment details; your Premium entitlement is checked on your iPhone with StoreKit.</span></li>
         <li><b>Open Food Facts (packaged foods)</b><span>Receives the scanned barcode or the text you search for. Non-profit based in France. The data of these products is entered by the community and available under the ODbL license. Policy: world.openfoodfacts.org</span></li>
         <li><b>Nutrition values built into the app</b><span>Generic foods come from the Canadian Nutrient File (Health Canada, Open Government Licence – Canada) and, for part of the values of the built-in table, from USDA FoodData Central (public domain, CC0). They are read on your iPhone: no request is sent. Ardane is not affiliated with Health Canada. Details in “Profile › About”.</span></li>
         <li><b>CoinGecko (crypto prices)</b><span>Receives the name of the crypto and currency requested. Policy: coingecko.com</span></li>
         <li><b>Frankfurter (exchange rates)</b><span>Receives the currencies and, for a history, the dates requested. Site: frankfurter.dev</span></li>
         <li><b>SEC EDGAR (public data on US companies)</b><span>Receives the identifier of the company looked up. A US government service: sec.gov</span></li>
-        <li><b>Finnhub (stock prices)</b><span>Receives the stock symbol requested. Policy: finnhub.io</span></li>
+        <li><b>Yahoo Finance (stock and ETF prices)</b><span>Receives the name or symbol you look up and, for a past price, the period requested. Never the amounts or quantities of your investments. Policy: legal.yahoo.com</span></li>
+        <li><b>Finnhub (stock prices, as a fallback)</b><span>Receives the stock symbol requested, only when Yahoo Finance has no answer. Policy: finnhub.io</span></li>
         <li><b>Stripe (optional, Business)</b><span>Only if you connect your own Stripe account with a read-only restricted key you create yourself: the app reads your sales, refunds and fees directly from Stripe. The key stays in your iPhone's keychain, specific to this device (it is neither synced nor included in the export); it is deleted when you disconnect Stripe in Business and when you choose “Erase all my data”. If you delete the app, iOS may keep the key in the device keychain, where no other app can read it; Ardane erases it when it is installed again. Nothing goes through us. Stripe handles this data under your own agreement with Stripe. Policy: stripe.com/privacy</span></li>
       </ul>
     </section>
@@ -273,7 +275,7 @@
 
     <section>
       <h2>8. Disclosure outside Quebec and Canada</h2>
-      <p>The external services in section 4 and the providers in section 5 (Apple, Google, GitHub, Stripe) may process information outside Quebec and Canada, notably in the United States and the European Union, where protection rules may differ. The requests in section 4 go directly from your device, when you use the feature concerned or when a price widget you added (cryptocurrencies, exchange rates) refreshes on its own. What we hold (our email exchanges) is stored by Google (section 5).</p>
+      <p>The external services in section 4 and the providers in section 5 (Apple, Google, GitHub, Stripe) may process information outside Quebec and Canada, notably in the United States and the European Union, where protection rules may differ. The requests in section 4 go directly from your device, when you use the feature concerned or when a price widget you added (stocks, cryptocurrencies, exchange rates) refreshes on its own. What we hold (our email exchanges) is stored by Google (section 5).</p>
     </section>
 
     <section>

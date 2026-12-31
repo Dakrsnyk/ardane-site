@@ -39,10 +39,10 @@
 .lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:var(--s);margin-top:24px;max-width:28ch;transition:color .8s}
 .get{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
 .hero .get{grid-area:2/1/3/2}
-.badge{display:inline-block;border-radius:9px;transition:transform .25s}
-.badge:hover,.badge-text:hover{transform:scale(1.04)}
+.badge{display:inline-block;border-radius:9px}
+/* badge officiel d’Apple : ni modifié ni animé */
 .badge img{display:block;height:56px;width:auto}
-.badge-text{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;border-radius:14px;background:#000;color:#fff;font-weight:650;font-size:18px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .25s}
+
 .get small{font-size:15px;color:var(--s)}
 .looks{border:0;min-width:0;margin:0;padding:0;grid-area:1/3/3/4;justify-self:end;text-align:right}
 .looks legend{padding:0;margin:0 0 20px auto;font-size:clamp(24px,2.3vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
@@ -121,7 +121,7 @@ html:not(.en3d) .app-pas .texte{opacity:1;transform:none}
   .looks div{display:flex;gap:clamp(4px,1.6vw,10px);justify-content:center}
   .looks label{width:min(44px,calc((100vw - 76px)/8))}
   .hero .get{margin-top:16px;justify-content:center;flex-direction:column;gap:6px}
-  .badge img{height:50px}.badge-text{min-height:50px;font-size:17px;padding:0 20px;white-space:nowrap}
+  .badge img{height:50px}
   .get small{font-size:14px}
   .repli{width:min(44vw,34vh);margin-top:20px}
   .colle{align-items:stretch;padding:84px 20px 28px}
@@ -149,7 +149,7 @@ html:not(.en3d) .app-pas .texte{opacity:1;transform:none}
   .recit .hero{min-height:0;grid-template-columns:1fr 30vh 1fr;padding-block:66px 14px;row-gap:10px}
   .home h1{font-size:clamp(28px,11vh,44px)}.hero .lead{display:none}
   .looks div{grid-template-columns:repeat(4,38px);gap:10px}.looks legend{font-size:20px;margin-bottom:12px}
-  .badge img{height:44px}.badge-text{min-height:44px;font-size:16px;padding:0 18px}.get small{font-size:13px}
+  .badge img{height:44px}.get small{font-size:13px}
   .couches h2{font-size:32px}.couches ul{margin-top:18px;gap:9px}.couche b{font-size:18px}.couche span{font-size:15px;line-height:1.3;display:block}
   .styles .texte{padding-top:14px}.styles h2{font-size:26px}
   .app-pas h2{font-size:44px}.app-pas p{margin-top:10px;font-size:17px}
@@ -160,3 +160,4 @@ html:not(.en3d) .app-pas .texte{opacity:1;transform:none}
 @media (max-width:700px){.bloc{display:block}.uni{white-space:nowrap}
 .anim{position:static;font-size:13px;padding:0 12px}.home header .name{display:none}.home header .lang{margin-left:auto}}
 html:not(.en3d) .pas.couches{height:100vh}html:not(.en3d) .pas.styles{height:50vh}html:not(.en3d) .app-pas{height:42vh}
+.home footer .marques{flex-basis:100%;max-width:80ch}

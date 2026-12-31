@@ -26,8 +26,8 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="home.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://ardane.app/#site","name":"Ardane","alternateName":["Ardane app","ardane.app"],"url":"https://ardane.app/","inLanguage":["en","fr"],"publisher":{"@id":"https://ardane.app/#org"}},
@@ -59,7 +59,7 @@
         <label><input type="radio" name="look" value="lace" aria-label="Pink lace / Dentelle rose"><img src="img/swatch-lace.webp" width="52" height="52" alt=""></label>
         <label><input type="radio" name="look" value="night" aria-label="Night waves / Vagues de nuit"><img src="img/swatch-night.webp" width="52" height="52" alt=""></label>
       </div></fieldset>
-      <div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden>Télécharger dans l’App Store</a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div>
+      <div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden><img src="img/appstore-fr.svg" width="177" height="56" alt="Télécharger dans l’App Store"></a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div>
     </section>
     <script>/* la place de l'iPhone est réservée tout de suite : rien ne saute quand la 3D arrive */
     if (window.WebGL2RenderingContext) { document.documentElement.classList.add("en3d"); (function (h) { var a = h.querySelector(".titre"), b = h.querySelector(".looks"), m = innerWidth / innerHeight < 0.95, y = m ? a.offsetTop + a.offsetHeight + 12 : h.offsetHeight * 0.13, z = m ? b.offsetTop - 20 : h.offsetHeight * 0.87; h.style.setProperty("--rt", (y + z) / 2 + "px"); h.style.setProperty("--rh", Math.max(60, (z - y) * 0.96) + "px"); })(document.querySelector(".hero")); }</script>
@@ -111,11 +111,12 @@
     </div>
   </section>
 
-  <section class="end"><div class="wrap"><h2 class="monte" data-fr="Change ton écran d’accueil aujourd’hui.">Change your Home Screen today.</h2><div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden>Télécharger dans l’App Store</a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div></div></section>
+  <section class="end"><div class="wrap"><h2 class="monte" data-fr="Change ton écran d’accueil aujourd’hui.">Change your Home Screen today.</h2><div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden><img src="img/appstore-fr.svg" width="177" height="56" alt="Télécharger dans l’App Store"></a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div></div></section>
 </main>
 <footer class="wrap">
   <nav class="links"><a href="privacy.html#en" data-href="privacy.html" data-fr="Politique de confidentialité">Privacy policy</a><a href="terms.html#en" data-href="terms.html" data-fr="Conditions d’utilisation">Terms of use</a><a href="support.html#en" data-href="support.html" data-fr="Assistance">Support</a><a href="credits.html#en" data-href="credits.html" data-fr="Crédits">Credits</a></nav>
   <span data-fr="© 2026 Ardane · Québec, Canada">© 2026 Ardane · Quebec, Canada</span>
+  <span class="marques" data-fr="Apple, le logo Apple, iPhone et App Store sont des marques d’Apple Inc., enregistrées aux États-Unis et dans d’autres pays. Ardane n’est ni affiliée à Apple ni approuvée par Apple.">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Ardane is not affiliated with or endorsed by Apple.</span>
 </footer>
 <script src="scene.js?v=4" defer onerror="document.documentElement.classList.remove('en3d')"></script>
 </body>
