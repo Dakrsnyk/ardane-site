@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr" data-title-fr="Ardane : widgets, fonds d’écran et mini-apps pour iPhone" data-title-en="Ardane: widgets, wallpapers and mini-apps for iPhone">
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4A0C18">
+<title>Ardane : widgets, fonds d’écran et mini-apps pour iPhone</title>
+<meta name="description" content="Ardane est l’app iPhone pour tes widgets, fonds d’écran et icônes, avec 11 mini-apps en une : nutrition, sport, planning, budget et plus. Sans compte, sans pub, sans suivi.">
+<meta name="apple-itunes-app" content="app-id=6823033158">
+<link rel="canonical" href="https://ardane.app/fr/">
+<link rel="alternate" hreflang="en" href="https://ardane.app/">
+<link rel="alternate" hreflang="fr" href="https://ardane.app/fr/">
+<link rel="alternate" hreflang="x-default" href="https://ardane.app/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ardane">
+<meta property="og:url" content="https://ardane.app/fr/">
+<meta property="og:title" content="Ardane : un iPhone qui te ressemble">
+<meta property="og:description" content="Ardane est l’app iPhone pour tes widgets, fonds d’écran et icônes, avec 11 mini-apps en une : nutrition, sport, planning, budget et plus. Sans compte, sans pub, sans suivi.">
+<meta property="og:image" content="https://ardane.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trois écrans d’accueil d’iPhone faits avec Ardane">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://ardane.app/#site","name":"Ardane","alternateName":["Ardane app","ardane.app"],"url":"https://ardane.app/","inLanguage":["en","fr"],"publisher":{"@id":"https://ardane.app/#org"}},
+{"@type":"Organization","@id":"https://ardane.app/#org","name":"Ardane","disambiguatingDescription":"Éditeur de l’app iPhone Ardane (widgets, fonds d’écran et mini-apps), au Québec","url":"https://ardane.app/","logo":"https://ardane.app/img/icon-180.png","email":"support.ardane@gmail.com","sameAs":["https://apps.apple.com/app/id6823033158","https://www.instagram.com/ardane.app/","https://www.tiktok.com/@ardane.app","https://www.youtube.com/@Ardane_app","https://www.facebook.com/profile.php?id=61597217338261"]},
+{"@type":"MobileApplication","@id":"https://ardane.app/#app","name":"Ardane","disambiguatingDescription":"App iPhone de widgets, fonds d’écran et mini-apps, faite au Québec","description":"Ardane est l’app iPhone pour tes widgets, fonds d’écran et icônes, avec 11 mini-apps en une : nutrition, sport, planning, budget et plus. Sans compte, sans pub, sans suivi.","operatingSystem":"iOS 17.0 or later","applicationCategory":"UtilitiesApplication","url":"https://ardane.app/","installUrl":"https://apps.apple.com/app/id6823033158","image":"https://ardane.app/img/share.jpg","publisher":{"@id":"https://ardane.app/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+]}
+</script>
+
+<body class="home">
+<header>
+  <div class="mark" aria-hidden="true"></div><div class="name">Ardane</div>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+  <button type="button" class="anim" data-en="Turn on animations" data-fr="Activer les animations" hidden>Activer les animations</button>
+</header>
+<main>
+  <div class="monde">
+    <div class="plateau"><div class="fond"></div><canvas id="scene" aria-hidden="true"></canvas></div>
+    <div class="recit">
+    <section class="pas hero">
+      <div class="titre"><h1 data-en="An iPhone that looks like you." data-fr="Un iPhone qui te ressemble.">Un iPhone qui te ressemble.</h1><p class="lead" data-en="Widgets, icons and wallpapers, in the colors you love." data-fr="Widgets, icônes et fonds d’écran, dans les couleurs que tu aimes.">Widgets, icônes et fonds d’écran, dans les couleurs que tu aimes.</p></div>
+      <div class="phone repli"><span class="glass"><img src="img/home-burgundy.webp" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane"></span></div>
+      <fieldset class="looks"><legend><span class="vh" data-en="Touch a color" data-fr="Touche une couleur">Touche une couleur</span><span id="look-name" aria-live="polite">Bordeaux</span></legend><div>
+        <label><input type="radio" name="look" value="burgundy" aria-label="Burgundy / Bordeaux" checked><img src="img/swatch-burgundy.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="violet" aria-label="Violet and black / Violet et noir"><img src="img/swatch-violet.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="aurora" aria-label="Green aurora / Aurore verte"><img src="img/swatch-aurora.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="lavender" aria-label="Lavender / Lavande"><img src="img/swatch-lavender.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="clouds" aria-label="Starry clouds / Nuages étoilés"><img src="img/swatch-clouds.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="gold" aria-label="Black and gold / Noir et or"><img src="img/swatch-gold.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="lace" aria-label="Pink lace / Dentelle rose"><img src="img/swatch-lace.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="night" aria-label="Night waves / Vagues de nuit"><img src="img/swatch-night.webp" width="52" height="52" alt=""></label>
+      </div></fieldset>
+      <div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158" hidden><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158">Télécharger dans l’App Store</a><small data-en="Free. iOS 17 or later." data-fr="Gratuit. iOS 17 ou plus récent.">Gratuit. iOS 17 ou plus récent.</small></div>
+    </section>
+    <section class="pas couches">
+      <div class="colle"><div class="texte"><h2 data-en="&lt;span class=&#x27;bloc&#x27;&gt;Three layers.&lt;/span&gt; &lt;span class=&#x27;bloc&#x27;&gt;One look.&lt;/span&gt;" data-fr="<span class='bloc'>Trois couches.</span> <span class='bloc'>Un seul style.</span>"><span class='bloc'>Trois couches.</span> <span class='bloc'>Un seul style.</span></h2>
+        <ul>
+          <li class="couche"><b data-en="Widgets" data-fr="Widgets">Widgets</b><span data-en="Your day, always in sight." data-fr="Ta journée, toujours sous tes yeux.">Ta journée, toujours sous tes yeux.</span></li>
+          <li class="couche"><b data-en="Icons" data-fr="Icônes">Icônes</b><span data-en="Matched to your style." data-fr="Assorties à ton style.">Assorties à ton style.</span></li>
+          <li class="couche"><b data-en="Wallpaper" data-fr="Fond d’écran">Fond d’écran</b><span data-en="Made to go with them." data-fr="Fait pour aller avec.">Fait pour aller avec.</span></li>
+        </ul></div></div>
+    </section>
+    <section class="pas styles"><div class="texte"><h2 data-en="&lt;span class=&#x27;bloc&#x27;&gt;The same widget.&lt;/span&gt; &lt;span class=&#x27;bloc&#x27;&gt;Nearly 500 styles.&lt;/span&gt;" data-fr="<span class='bloc'>Le même widget.</span> <span class='bloc'>Près de 500 styles.</span>"><span class='bloc'>Le même widget.</span> <span class='bloc'>Près de 500 styles.</span></h2></div></section>
+    <section class="pas apps">
+      <div class="app-pas" data-app="nutrition"><div class="texte"><h2 data-en="Nutrition" data-fr="Nutrition">Nutrition</h2><p data-en="Meals, calories, macros. Scan a barcode or a dish." data-fr="Repas, calories, macros. Scanne un code-barres ou un plat.">Repas, calories, macros. Scanne un code-barres ou un plat.</p></div></div>
+      <div class="app-pas" data-app="fitness"><div class="texte"><h2 data-en="Fitness" data-fr="Sport">Sport</h2><p data-en="Workouts, sets and records." data-fr="Séances, séries et records.">Séances, séries et records.</p></div></div>
+      <div class="app-pas" data-app="planning"><div class="texte"><h2 data-en="Planning and studies" data-fr="Planning et études">Planning et études</h2><p data-en="Classes, exams, grades. Your week at a glance." data-fr="Cours, examens, notes. Ta semaine d’un coup d’œil.">Cours, examens, notes. Ta semaine d’un coup d’œil.</p></div></div>
+      <div class="app-pas" data-app="budget"><div class="texte"><h2 data-en="Budget" data-fr="Budget">Budget</h2><p data-en="Spending, bills and savings." data-fr="Dépenses, factures et épargne.">Dépenses, factures et épargne.</p></div></div>
+    </section>
+    </div>
+  </div>
+
+  <section class="suite">
+    <div class="wrap">
+      <h2 class="monte" data-en="And 7 more &lt;span class=&#x27;uni&#x27;&gt;mini-apps&lt;/span&gt; inside." data-fr="Et 7 autres <span class='uni'>mini-apps</span> dedans.">Et 7 autres <span class='uni'>mini-apps</span> dedans.</h2>
+      <ul class="more monte"><li data-en="Habits" data-fr="Habitudes">Habitudes</li><li data-en="Productivity" data-fr="Productivité">Productivité</li><li data-en="Travel" data-fr="Voyage">Voyage</li><li data-en="Investments" data-fr="Placements">Placements</li><li data-en="My business" data-fr="Mon entreprise">Mon entreprise</li><li data-en="Public companies" data-fr="Sociétés cotées">Sociétés cotées</li><li data-en="My life" data-fr="Ma vie">Ma vie</li></ul>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <ul><li class="monte" data-en="No account." data-fr="Pas de compte.">Pas de compte.</li><li class="monte" data-en="No ads." data-fr="Pas de publicité.">Pas de publicité.</li><li class="monte" data-en="No tracking." data-fr="Pas de suivi.">Pas de suivi.</li></ul>
+      <p><span data-en="What you enter is stored on your iPhone. A few features, such as barcodes or stock prices, ask an outside service without giving it your name." data-fr="Ce que tu notes est enregistré sur ton iPhone. Quelques fonctions, comme le code-barres ou les cours de bourse, interrogent un service externe sans lui donner ton nom.">Ce que tu notes est enregistré sur ton iPhone. Quelques fonctions, comme le code-barres ou les cours de bourse, interrogent un service externe sans lui donner ton nom.</span> <a href="privacy.html#fr" data-href="privacy.html" data-en="Privacy policy" data-fr="Politique de confidentialité">Politique de confidentialité</a></p>
+    </div>
+  </section>
+
+  <section class="free">
+    <div class="wrap">
+      <h2 class="monte" data-en="Start for free." data-fr="Commence gratuitement.">Commence gratuitement.</h2>
+      <table class="plans">
+        <thead><tr><th scope="col"><span class="vh" data-en="What&#x27;s included" data-fr="Ce qui est compris">Ce qui est compris</span></th><th scope="col" data-en="Free" data-fr="Gratuit">Gratuit</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+        <tr><th scope="row" data-en="Saved widgets" data-fr="Widgets enregistrés">Widgets enregistrés</th><td>3</td><td data-en="Unlimited" data-fr="Illimités">Illimités</td></tr>
+        <tr><th scope="row" data-en="Styles" data-fr="Styles">Styles</th><td>19</td><td data-en="Nearly 500" data-fr="Près de 500">Près de 500</td></tr>
+        <tr><th scope="row" data-en="Wallpapers" data-fr="Fonds d’écran">Fonds d’écran</th><td>36</td><td data-en="141" data-fr="141">141</td></tr>
+        <tr><th scope="row" data-en="Icon packs" data-fr="Packs d’icônes">Packs d’icônes</th><td>10</td><td data-en="35" data-fr="35">35</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><span data-en="Premium also removes the limits on habits and dish photo analyses, and adds schedule import. It is a monthly or yearly subscription, with a 7-day free trial for new subscribers. The price is shown in the app before you buy. It renews automatically unless canceled at least 24 hours before the end of the period." data-fr="Premium enlève aussi les limites des habitudes et des analyses de plats en photo, et ajoute l’import d’horaire. C’est un abonnement mensuel ou annuel, avec un essai gratuit de 7 jours pour les nouveaux abonnés. Le prix s’affiche dans l’app avant l’achat. Il se renouvelle automatiquement, sauf annulation au moins 24 heures avant la fin de la période.">Premium enlève aussi les limites des habitudes et des analyses de plats en photo, et ajoute l’import d’horaire. C’est un abonnement mensuel ou annuel, avec un essai gratuit de 7 jours pour les nouveaux abonnés. Le prix s’affiche dans l’app avant l’achat. Il se renouvelle automatiquement, sauf annulation au moins 24 heures avant la fin de la période.</span> <a href="terms.html#fr" data-href="terms.html" data-en="Terms of use" data-fr="Conditions d’utilisation">Conditions d’utilisation</a></p>
+    </div>
+  </section>
+
+  <section class="end"><div class="wrap"><h2 class="monte" data-en="Change your Home Screen today." data-fr="Change ton écran d’accueil aujourd’hui.">Change ton écran d’accueil aujourd’hui.</h2><div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158" hidden><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158">Télécharger dans l’App Store</a><small data-en="Free. iOS 17 or later." data-fr="Gratuit. iOS 17 ou plus récent.">Gratuit. iOS 17 ou plus récent.</small></div></div></section>
+</main>
+<footer class="wrap">
+  <nav class="links"><a href="privacy.html#fr" data-href="privacy.html" data-en="Privacy policy" data-fr="Politique de confidentialité">Politique de confidentialité</a><a href="terms.html#fr" data-href="terms.html" data-en="Terms of use" data-fr="Conditions d’utilisation">Conditions d’utilisation</a><a href="support.html#fr" data-href="support.html" data-en="Support" data-fr="Assistance">Assistance</a><a href="credits.html#fr" data-href="credits.html" data-en="Credits" data-fr="Crédits">Crédits</a></nav>
+  <span data-en="© 2026 Ardane · Quebec, Canada" data-fr="© 2026 Ardane · Québec, Canada">© 2026 Ardane · Québec, Canada</span>
+</footer>
+<script src="scene.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ardane.app/</loc><xhtml:link rel="alternate" hreflang="en" href="https://ardane.app/"/><xhtml:link rel="alternate" hreflang="fr" href="https://ardane.app/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ardane.app/"/></url>
+  <url><loc>https://ardane.app/fr/</loc><xhtml:link rel="alternate" hreflang="en" href="https://ardane.app/"/><xhtml:link rel="alternate" hreflang="fr" href="https://ardane.app/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ardane.app/"/></url>
+  <url><loc>https://ardane.app/support.html</loc></url>
+  <url><loc>https://ardane.app/privacy.html</loc></url>
+  <url><loc>https://ardane.app/terms.html</loc></url>
+  <url><loc>https://ardane.app/credits.html</loc></url>
+</urlset>

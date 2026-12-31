@@ -9,7 +9,8 @@ const root = document.documentElement; if (calme) root.classList.add("calme");
 const V = "?v=3";
 
 /* ---------- langue ---------- */
-const TR = $$("[data-fr]").map((e) => [e, e.innerHTML, e.dataset.fr]);
+// /fr/index.html (écrite par src/fr.py) arrive déjà en français, avec l'anglais dans data-en.
+const pageFr = root.lang === "fr", TR = $$("[data-fr]").map((e) => [e, e.dataset.en ?? e.innerHTML, e.dataset.fr]);
 let langue = "en";
 function lang(l) {
   langue = l; root.lang = l; TR.forEach(([e, en, fr]) => { e.innerHTML = l === "fr" ? fr : en; });
@@ -188,8 +189,8 @@ function demarre() {
 function simple() { $$(".looks input").forEach((r) => r.addEventListener("change", () => { look = r.value; nomDuStyle(); $(".repli img").src = `img/home-${look}.webp`; teinte(look, 50, 60); })); }
 
 let debut = ""; try { debut = localStorage.getItem("lang") || ""; } catch (e) {}
-if (location.hash === "#en" || location.hash === "#fr") debut = location.hash.slice(1); else if (!debut) debut = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
-$$("[data-lang]").forEach((b) => b.addEventListener("click", () => lang(b.dataset.lang)));
+if (location.hash === "#en" || location.hash === "#fr") debut = location.hash.slice(1); else if (pageFr) debut = "fr"; else if (!debut) debut = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+$$("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang(b.dataset.lang); if (location.protocol !== "file:") history.replaceState(null, "", (langue === "fr" ? "/fr/" : "/") + location.search); }));
 lang(debut === "fr" ? "fr" : "en"); teinte(look, 50, 50);
 if (gl) demarre(); else simple();
 const ba = $(".anim"); if (ba && gl && calme) { ba.hidden = false; ba.addEventListener("click", () => { try { localStorage.setItem("anime", "1"); } catch (e) {} location.reload(); }); }
