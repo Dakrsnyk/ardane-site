@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4A0C18">
 <title>Ardane: widgets, wallpapers and mini-apps for iPhone</title>
 <meta name="description" content="Widgets, wallpapers and icons for your iPhone Home Screen, with 11 mini-apps in one: nutrition, fitness, planning, budget and more. No account, no ads, no tracking.">
 <meta name="apple-itunes-app" content="app-id=6823033158">
@@ -21,244 +22,85 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=2">
 
-<body class="home" data-look="burgundy">
+<body class="home">
+<header>
+  <div class="mark" aria-hidden="true"></div><div class="name">Ardane</div>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button></div>
+  <button type="button" class="anim" data-fr="Activer les animations" hidden>Turn on animations</button>
+</header>
 <main>
-  <div class="top">
-  <header>
-    <div class="mark" aria-hidden="true"></div>
-    <div class="name">Ardane</div>
-    <div class="lang" role="group" aria-label="Langue / Language">
-      <button id="btn-fr" type="button" aria-pressed="false" lang="fr" aria-label="Français">FR</button>
-      <button id="btn-en" type="button" aria-pressed="true" lang="en" aria-label="English">EN</button>
+  <div class="monde">
+    <div class="plateau"><div class="fond"></div><canvas id="scene" aria-hidden="true"></canvas></div>
+    <div class="recit">
+    <section class="pas hero">
+      <div class="titre"><h1 data-fr="Un iPhone qui te ressemble.">An iPhone that looks like you.</h1><p class="lead" data-fr="Widgets, icônes et fonds d’écran, dans les couleurs que tu aimes.">Widgets, icons and wallpapers, in the colors you love.</p></div>
+      <div class="phone repli"><span class="glass"><img src="img/home-burgundy.webp" width="780" height="1696" alt="iPhone Home Screen made with Ardane"></span></div>
+      <fieldset class="looks"><legend><span class="vh" data-fr="Touche une couleur">Touch a color</span><span id="look-name" aria-live="polite">Burgundy</span></legend><div>
+        <label><input type="radio" name="look" value="burgundy" aria-label="Burgundy / Bordeaux" checked><img src="img/swatch-burgundy.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="midnight" aria-label="Starry night / Nuit étoilée"><img src="img/swatch-midnight.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="sage" aria-label="Sage / Sauge"><img src="img/swatch-sage.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="carbon" aria-label="Black and red / Noir et rouge"><img src="img/swatch-carbon.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="champagne" aria-label="Champagne"><img src="img/swatch-champagne.webp" width="52" height="52" alt=""></label>
+        <label><input type="radio" name="look" value="pearl" aria-label="Pearl / Nacre"><img src="img/swatch-pearl.webp" width="52" height="52" alt=""></label>
+      </div></fieldset>
+      <div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden>Télécharger dans l’App Store</a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div>
+    </section>
+    <section class="pas couches">
+      <div class="colle"><div class="texte"><h2 data-fr="<span class='bloc'>Trois couches.</span> <span class='bloc'>Un seul style.</span>"><span class='bloc'>Three layers.</span> <span class='bloc'>One look.</span></h2>
+        <ul>
+          <li class="couche"><b data-fr="Widgets">Widgets</b><span data-fr="Ta journée, toujours sous tes yeux.">Your day, always in sight.</span></li>
+          <li class="couche"><b data-fr="Icônes">Icons</b><span data-fr="Assorties à ton style.">Matched to your style.</span></li>
+          <li class="couche"><b data-fr="Fond d’écran">Wallpaper</b><span data-fr="Fait pour aller avec.">Made to go with them.</span></li>
+        </ul></div></div>
+    </section>
+    <section class="pas styles"><div class="texte"><h2 data-fr="<span class='bloc'>Le même widget.</span> <span class='bloc'>Près de 500 styles.</span>"><span class='bloc'>The same widget.</span> <span class='bloc'>Nearly 500 styles.</span></h2></div></section>
+    <section class="pas apps">
+      <div class="app-pas" data-app="nutrition"><div class="texte"><h2 data-fr="Nutrition">Nutrition</h2><p data-fr="Repas, calories, macros. Scanne un code-barres ou un plat.">Meals, calories, macros. Scan a barcode or a dish.</p></div></div>
+      <div class="app-pas" data-app="fitness"><div class="texte"><h2 data-fr="Sport">Fitness</h2><p data-fr="Séances, séries et records.">Workouts, sets and records.</p></div></div>
+      <div class="app-pas" data-app="planning"><div class="texte"><h2 data-fr="Planning et études">Planning and studies</h2><p data-fr="Cours, examens, notes. Ta semaine d’un coup d’œil.">Classes, exams, grades. Your week at a glance.</p></div></div>
+      <div class="app-pas" data-app="budget"><div class="texte"><h2 data-fr="Budget">Budget</h2><p data-fr="Dépenses, factures et épargne.">Spending, bills and savings.</p></div></div>
+    </section>
     </div>
-  </header>
   </div>
 
-  <article id="fr" lang="fr" hidden>
-    <section class="top">
-      <div class="wrap hero">
-        <div>
-          <h1>Un iPhone qui te ressemble.</h1>
-          <p class="lead">Choisis un widget, un style, un fond d’écran. Ta journée reste sous tes yeux, dans des couleurs que tu aimes.</p>
-          <div class="get"><a class="badge-text" href="https://apps.apple.com/app/id6823033158">Télécharger dans l’App Store</a><small>Gratuit. iPhone avec iOS 17 ou plus récent.</small></div>
-          <fieldset class="looks"><legend>Essaie un style</legend><div>
-            <label title="Bordeaux"><input type="radio" name="look-fr" value="burgundy" aria-label="Bordeaux" checked><img src="img/swatch-burgundy.webp" width="52" height="52" alt=""></label>
-            <label title="Nuit étoilée"><input type="radio" name="look-fr" value="midnight" aria-label="Nuit étoilée"><img src="img/swatch-midnight.webp" width="52" height="52" alt=""></label>
-            <label title="Sauge"><input type="radio" name="look-fr" value="sage" aria-label="Sauge"><img src="img/swatch-sage.webp" width="52" height="52" alt=""></label>
-            <label title="Noir et rouge"><input type="radio" name="look-fr" value="carbon" aria-label="Noir et rouge"><img src="img/swatch-carbon.webp" width="52" height="52" alt=""></label>
-            <label title="Champagne"><input type="radio" name="look-fr" value="champagne" aria-label="Champagne"><img src="img/swatch-champagne.webp" width="52" height="52" alt=""></label>
-            <label title="Nacre"><input type="radio" name="look-fr" value="pearl" aria-label="Nacre"><img src="img/swatch-pearl.webp" width="52" height="52" alt=""></label>
-          </div></fieldset>
-        </div>
-        <div class="phone"><span class="glass">
-            <img class="on" data-src="img/home-burgundy.webp" src="img/home-burgundy.webp" data-is="burgundy" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style bordeaux">
-            <img data-src="img/home-midnight.webp" data-is="midnight" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style nuit étoilée" hidden>
-            <img data-src="img/home-sage.webp" data-is="sage" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style sauge" hidden>
-            <img data-src="img/home-carbon.webp" data-is="carbon" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style noir et rouge" hidden>
-            <img data-src="img/home-champagne.webp" data-is="champagne" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style champagne" hidden>
-            <img data-src="img/home-pearl.webp" data-is="pearl" width="780" height="1696" alt="Écran d’accueil d’iPhone fait avec Ardane, style nacre" hidden>
-        </span></div>
-      </div>
-    </section>
+  <section class="suite">
+    <div class="wrap">
+      <h2 class="monte" data-fr="Et 7 autres <span class='uni'>mini-apps</span> dedans.">And 7 more <span class='uni'>mini-apps</span> inside.</h2>
+      <ul class="more monte"><li data-fr="Habitudes">Habits</li><li data-fr="Productivité">Productivity</li><li data-fr="Voyage">Travel</li><li data-fr="Placements">Investments</li><li data-fr="Mon entreprise">My business</li><li data-fr="Sociétés cotées">Public companies</li><li data-fr="Ma vie">My life</li></ul>
+    </div>
+  </section>
 
-    <section class="styles">
-      <div class="wrap">
-        <h2>Le même widget. Près de 500 styles.</h2>
-        <p>Tes calories, ton budget ou ta prochaine séance : chaque widget prend le style que tu veux. Change la couleur, et tout suit.</p>
-        <div class="tiles" role="img" aria-label="Un même widget de calories dans 14 styles différents">
-          <img src="img/w-luxe-noir-or.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-nuit-opale.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-ballet-rose.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-synth.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-luxe-or-blanc.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-emeraude-or.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-blanc.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-velours.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-cb.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-menthe-douce.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-prime-carte-noire.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-givre.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-marbre.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-liquid-ios.webp" width="340" height="340" loading="lazy" alt="">
-        </div>
-      </div>
-    </section>
+  <section class="private">
+    <div class="wrap">
+      <ul><li class="monte" data-fr="Pas de compte.">No account.</li><li class="monte" data-fr="Pas de publicité.">No ads.</li><li class="monte" data-fr="Pas de suivi.">No tracking.</li></ul>
+      <p><span data-fr="Ce que tu notes est enregistré sur ton iPhone. Quelques fonctions, comme le code-barres ou les cours de bourse, interrogent un service externe sans lui donner ton nom.">What you enter is stored on your iPhone. A few features, such as barcodes or stock prices, ask an outside service without giving it your name.</span> <a href="privacy.html#en" data-href="privacy.html" data-fr="Politique de confidentialité">Privacy policy</a></p>
+    </div>
+  </section>
 
-    <section class="apps">
-      <div class="wrap">
-        <h2>11 mini-apps dans une seule.</h2>
-        <p class="intro">Tu notes une fois, tes widgets se mettent à jour.</p>
-        <ul class="shots">
-          <li><div class="phone"><span class="glass"><img src="img/app-nutrition-fr.webp" width="620" height="1348" loading="lazy" alt="Nutrition"></span></div><h3>Nutrition</h3><p>Repas, calories et macros. Scanne un code-barres ou un plat.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-fitness-fr.webp" width="620" height="1348" loading="lazy" alt="Sport"></span></div><h3>Sport</h3><p>Séances, séries et records, avec les exercices expliqués.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-planning-fr.webp" width="620" height="1348" loading="lazy" alt="Planning et études"></span></div><h3>Planning et études</h3><p>Cours, examens et notes. Ta semaine d’un coup d’œil.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-budget-fr.webp" width="620" height="1348" loading="lazy" alt="Budget"></span></div><h3>Budget</h3><p>Dépenses, factures et épargne, catégorie par catégorie.</p></li>
-        </ul>
-        <ul class="more">
-          <li><b>Habitudes</b><span>Tes séries, jour après jour</span></li>
-          <li><b>Productivité</b><span>Tâches, projets et compteurs</span></li>
-          <li><b>Voyage</b><span>Vols, hôtels et activités</span></li>
-          <li><b>Placements</b><span>Actions, FNB, cryptos et liquidités</span></li>
-          <li><b>Mon entreprise</b><span>Revenus et chiffres clés</span></li>
-          <li><b>Sociétés cotées</b><span>Chiffres officiels des entreprises</span></li>
-          <li><b>Ma vie</b><span>Anniversaires, vacances et profil</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="free">
+    <div class="wrap">
+      <h2 class="monte" data-fr="Commence gratuitement.">Start for free.</h2>
+      <table class="plans">
+        <thead><tr><th scope="col"><span class="vh" data-fr="Ce qui est compris">What's included</span></th><th scope="col" data-fr="Gratuit">Free</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+        <tr><th scope="row" data-fr="Widgets enregistrés">Saved widgets</th><td>3</td><td data-fr="Illimités">Unlimited</td></tr>
+        <tr><th scope="row" data-fr="Styles">Styles</th><td>19</td><td data-fr="Près de 500">Nearly 500</td></tr>
+        <tr><th scope="row" data-fr="Fonds d’écran">Wallpapers</th><td>36</td><td data-fr="141">141</td></tr>
+        <tr><th scope="row" data-fr="Packs d’icônes">Icon packs</th><td>10</td><td data-fr="35">35</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><span data-fr="Premium enlève aussi les limites des habitudes et des analyses de plats en photo, et ajoute l’import d’horaire. C’est un abonnement mensuel ou annuel, avec un essai gratuit de 7 jours pour les nouveaux abonnés. Le prix s’affiche dans l’app avant l’achat. Il se renouvelle automatiquement, sauf annulation au moins 24 heures avant la fin de la période.">Premium also removes the limits on habits and dish photo analyses, and adds schedule import. It is a monthly or yearly subscription, with a 7-day free trial for new subscribers. The price is shown in the app before you buy. It renews automatically unless canceled at least 24 hours before the end of the period.</span> <a href="terms.html#en" data-href="terms.html" data-fr="Conditions d’utilisation">Terms of use</a></p>
+    </div>
+  </section>
 
-    <section class="private">
-      <div class="wrap">
-        <ul><li>Pas de compte.</li><li>Pas de publicité.</li><li>Pas de suivi.</li></ul>
-        <p>Ce que tu notes est enregistré sur ton iPhone. Quelques fonctions, comme le code-barres ou les cours de bourse, interrogent un service externe sans lui donner ton nom. Le détail est dans la <a href="privacy.html#fr">politique de confidentialité</a>.</p>
-      </div>
-    </section>
-
-    <section class="free">
-      <div class="wrap">
-        <h2>Commence gratuitement.</h2>
-        <p class="intro">Premium enlève les limites, quand tu en as besoin.</p>
-        <table class="plans">
-          <thead><tr><th scope="col"><span class="vh">Ce qui est compris</span></th><th scope="col">Gratuit</th><th scope="col">Premium</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Widgets enregistrés</th><td>3</td><td>Illimités</td></tr>
-            <tr><th scope="row">Styles</th><td>19</td><td>Près de 500</td></tr>
-            <tr><th scope="row">Fonds d’écran</th><td>36</td><td>141</td></tr>
-            <tr><th scope="row">Packs d’icônes</th><td>10</td><td>35</td></tr>
-            <tr><th scope="row">Habitudes</th><td>3</td><td>Illimitées</td></tr>
-            <tr><th scope="row">Analyses de plats en photo</th><td>10</td><td>Illimitées</td></tr>
-            <tr><th scope="row">Import d’horaire en photo ou PDF</th><td>Non</td><td>Oui</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Premium est un abonnement mensuel ou annuel, avec un essai gratuit de 7 jours pour les nouveaux abonnés. Le prix s’affiche dans l’app avant l’achat. Il se renouvelle automatiquement, sauf annulation au moins 24 heures avant la fin de la période. <a href="terms.html#fr">Conditions d’utilisation</a></p>
-      </div>
-    </section>
-
-    <section class="end">
-      <div class="wrap">
-        <h2>Change ton écran d’accueil aujourd’hui.</h2>
-        <div class="get"><a class="badge-text" href="https://apps.apple.com/app/id6823033158">Télécharger dans l’App Store</a><small>Gratuit. iPhone avec iOS 17 ou plus récent.</small></div>
-      </div>
-    </section>
-    <footer class="wrap">
-      <nav class="links" aria-label="Liens"><a href="privacy.html#fr">Politique de confidentialité</a><a href="terms.html#fr">Conditions d’utilisation</a><a href="support.html#fr">Assistance</a><a href="credits.html#fr">Crédits</a></nav>
-      <span>© 2026 Ardane · Québec, Canada</span>
-    </footer>
-  </article>
-
-  <article id="en" lang="en">
-    <section class="top">
-      <div class="wrap hero">
-        <div>
-          <h1>An iPhone that looks like you.</h1>
-          <p class="lead">Pick a widget, a style, a wallpaper. Your day stays in sight, in colors you love.</p>
-          <div class="get"><a class="badge" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><small>Free. iPhone with iOS 17 or later.</small></div>
-          <fieldset class="looks"><legend>Try a style</legend><div>
-            <label title="Burgundy"><input type="radio" name="look-en" value="burgundy" aria-label="Burgundy" checked><img src="img/swatch-burgundy.webp" width="52" height="52" alt=""></label>
-            <label title="Starry night"><input type="radio" name="look-en" value="midnight" aria-label="Starry night"><img src="img/swatch-midnight.webp" width="52" height="52" alt=""></label>
-            <label title="Sage"><input type="radio" name="look-en" value="sage" aria-label="Sage"><img src="img/swatch-sage.webp" width="52" height="52" alt=""></label>
-            <label title="Black and red"><input type="radio" name="look-en" value="carbon" aria-label="Black and red"><img src="img/swatch-carbon.webp" width="52" height="52" alt=""></label>
-            <label title="Champagne"><input type="radio" name="look-en" value="champagne" aria-label="Champagne"><img src="img/swatch-champagne.webp" width="52" height="52" alt=""></label>
-            <label title="Pearl"><input type="radio" name="look-en" value="pearl" aria-label="Pearl"><img src="img/swatch-pearl.webp" width="52" height="52" alt=""></label>
-          </div></fieldset>
-        </div>
-        <div class="phone"><span class="glass">
-            <img class="on" data-src="img/home-burgundy.webp" src="img/home-burgundy.webp" data-is="burgundy" width="780" height="1696" alt="iPhone Home Screen made with Ardane, burgundy style">
-            <img data-src="img/home-midnight.webp" data-is="midnight" width="780" height="1696" alt="iPhone Home Screen made with Ardane, starry night style" hidden>
-            <img data-src="img/home-sage.webp" data-is="sage" width="780" height="1696" alt="iPhone Home Screen made with Ardane, sage style" hidden>
-            <img data-src="img/home-carbon.webp" data-is="carbon" width="780" height="1696" alt="iPhone Home Screen made with Ardane, black and red style" hidden>
-            <img data-src="img/home-champagne.webp" data-is="champagne" width="780" height="1696" alt="iPhone Home Screen made with Ardane, champagne style" hidden>
-            <img data-src="img/home-pearl.webp" data-is="pearl" width="780" height="1696" alt="iPhone Home Screen made with Ardane, pearl style" hidden>
-        </span></div>
-      </div>
-    </section>
-
-    <section class="styles">
-      <div class="wrap">
-        <h2>The same widget. Nearly 500 styles.</h2>
-        <p>Your calories, your budget or your next workout: every widget takes the style you want. Change the color and everything follows.</p>
-        <div class="tiles" role="img" aria-label="One calorie widget in 14 different styles">
-          <img src="img/w-luxe-noir-or.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-nuit-opale.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-ballet-rose.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-synth.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-luxe-or-blanc.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-emeraude-or.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-blanc.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-velours.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-cb.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-menthe-douce.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-prime-carte-noire.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-givre.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-riche-marbre.webp" width="340" height="340" loading="lazy" alt="">
-          <img src="img/w-liquid-ios.webp" width="340" height="340" loading="lazy" alt="">
-        </div>
-      </div>
-    </section>
-
-    <section class="apps">
-      <div class="wrap">
-        <h2>11 mini-apps in one.</h2>
-        <p class="intro">Log it once, and your widgets update.</p>
-        <ul class="shots">
-          <li><div class="phone"><span class="glass"><img src="img/app-nutrition-en.webp" width="620" height="1348" loading="lazy" alt="Nutrition"></span></div><h3>Nutrition</h3><p>Meals, calories and macros. Scan a barcode or a dish.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-fitness-en.webp" width="620" height="1348" loading="lazy" alt="Fitness"></span></div><h3>Fitness</h3><p>Workouts, sets and records, with every exercise explained.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-planning-en.webp" width="620" height="1348" loading="lazy" alt="Planning and studies"></span></div><h3>Planning and studies</h3><p>Classes, exams and grades. Your week at a glance.</p></li>
-          <li><div class="phone"><span class="glass"><img src="img/app-budget-en.webp" width="620" height="1348" loading="lazy" alt="Budget"></span></div><h3>Budget</h3><p>Spending, bills and savings, category by category.</p></li>
-        </ul>
-        <ul class="more">
-          <li><b>Habits</b><span>Your streaks, day after day</span></li>
-          <li><b>Productivity</b><span>Tasks, projects and counters</span></li>
-          <li><b>Travel</b><span>Flights, hotels and activities</span></li>
-          <li><b>Investments</b><span>Stocks, ETFs, crypto and cash</span></li>
-          <li><b>My business</b><span>Revenue and key metrics</span></li>
-          <li><b>Public companies</b><span>Official company figures</span></li>
-          <li><b>My life</b><span>Birthdays, holidays and profile</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="private">
-      <div class="wrap">
-        <ul><li>No account.</li><li>No ads.</li><li>No tracking.</li></ul>
-        <p>What you enter is stored on your iPhone. A few features, such as barcodes or stock prices, ask an outside service without giving it your name. The details are in the <a href="privacy.html#en">privacy policy</a>.</p>
-      </div>
-    </section>
-
-    <section class="free">
-      <div class="wrap">
-        <h2>Start for free.</h2>
-        <p class="intro">Premium removes the limits when you need it.</p>
-        <table class="plans">
-          <thead><tr><th scope="col"><span class="vh">What's included</span></th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Saved widgets</th><td>3</td><td>Unlimited</td></tr>
-            <tr><th scope="row">Styles</th><td>19</td><td>Nearly 500</td></tr>
-            <tr><th scope="row">Wallpapers</th><td>36</td><td>141</td></tr>
-            <tr><th scope="row">Icon packs</th><td>10</td><td>35</td></tr>
-            <tr><th scope="row">Habits</th><td>3</td><td>Unlimited</td></tr>
-            <tr><th scope="row">Dish photo analyses</th><td>10</td><td>Unlimited</td></tr>
-            <tr><th scope="row">Schedule import from a photo or PDF</th><td>No</td><td>Yes</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Premium is a monthly or yearly subscription, with a 7-day free trial for new subscribers. The price is shown in the app before you buy. It renews automatically unless canceled at least 24 hours before the end of the period. <a href="terms.html#en">Terms of use</a></p>
-      </div>
-    </section>
-
-    <section class="end">
-      <div class="wrap">
-        <h2>Change your Home Screen today.</h2>
-        <div class="get"><a class="badge" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><small>Free. iPhone with iOS 17 or later.</small></div>
-      </div>
-    </section>
-    <footer class="wrap">
-      <nav class="links" aria-label="Links"><a href="privacy.html#en">Privacy policy</a><a href="terms.html#en">Terms of use</a><a href="support.html#en">Support</a><a href="credits.html#en">Credits</a></nav>
-      <span>© 2026 Ardane · Quebec, Canada</span>
-    </footer>
-  </article>
+  <section class="end"><div class="wrap"><h2 class="monte" data-fr="Change ton écran d’accueil aujourd’hui.">Change your Home Screen today.</h2><div class="get"><a class="badge" data-only="en" href="https://apps.apple.com/app/id6823033158"><img src="img/appstore-en.svg" width="168" height="56" alt="Download on the App Store"></a><a class="badge-text" data-only="fr" lang="fr" href="https://apps.apple.com/app/id6823033158" hidden>Télécharger dans l’App Store</a><small data-fr="Gratuit. iOS 17 ou plus récent.">Free. iOS 17 or later.</small></div></div></section>
 </main>
-<script src="site.js"></script>
-<script src="home.js"></script>
+<footer class="wrap">
+  <nav class="links"><a href="privacy.html#en" data-href="privacy.html" data-fr="Politique de confidentialité">Privacy policy</a><a href="terms.html#en" data-href="terms.html" data-fr="Conditions d’utilisation">Terms of use</a><a href="support.html#en" data-href="support.html" data-fr="Assistance">Support</a><a href="credits.html#en" data-href="credits.html" data-fr="Crédits">Credits</a></nav>
+  <span data-fr="© 2026 Ardane · Québec, Canada">© 2026 Ardane · Quebec, Canada</span>
+</footer>
+<script src="scene.js?v=2" defer></script>
 </body>
 </html>
